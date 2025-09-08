@@ -1,0 +1,40 @@
+﻿table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+td {
+    word-wrap: break-word;
+    word-break: break-word;
+    vertical-align: top;
+}
+
+.message-column {
+    width: 50%;
+}
+
+.sender-column {
+    width: 20%;
+}
+
+.date-column {
+    width: 20%;
+}
+
+.action-column {
+    width: 10%;
+}
+
+.unread-message td {
+    font-weight: bold;
+}

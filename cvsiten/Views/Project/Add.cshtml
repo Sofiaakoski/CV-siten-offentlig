@@ -1,0 +1,52 @@
+﻿@model cvsiten.Models.ProjectViewModel
+@{
+    ViewBag.Titel = Model.Id > 0 ? "Redigera projekt" : "Skapa projekt";
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+<form method="post" asp-controller="Project" asp-action="Add">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group row">
+        <h5>@ViewBag.Titel</h5>
+
+        <!-- Projektnamn -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label>Namn: </label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="Name" class="form-control" />
+            </div>
+        </div>
+        <br />
+
+        <!-- Beskrivning -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label>Beskrivning: </label>
+            </div>
+            <div class="col-sm-4">
+                <textarea asp-for="Description" class="form-control"></textarea>
+            </div>
+        </div>
+        <br />
+
+        <div class="form-group row">
+            <div class="offset-2 col-sm-4">
+                <button type="submit" class="btn btn-primary">
+                    @if (Model.Id > 0)
+                    {
+                        @:Spara ändringar
+                    }
+                    else
+                    {
+                        @:Lägg till
+                    }
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="/~js/site.js"></script>

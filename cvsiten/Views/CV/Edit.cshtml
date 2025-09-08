@@ -1,0 +1,52 @@
+﻿@model CVViewModel
+
+<h2>Redigera CV</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<form asp-action="Edit" asp-controller="CV" method="post">
+    <input type="hidden" asp-for="@Model.Id" />
+
+    <div>
+        <label for="Description">Beskrivning</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div>
+        <label for="Educations">Utbildningar</label>
+        @for (int i = 0; i < Model.Education.Count; i++)
+        {
+            <input name="Education[@i]" value="@Model.Education[i]" class="form-control" maxlength="500" />
+        }
+        <br />
+        <button type="submit" name="action" value="AddEducation" class="btn btn-secondary">Lägg till ny utbildning</button>
+    </div>
+    <br />
+    <div>
+        <label for="Experiences">Erfarenheter</label>
+        @for (int i = 0; i < Model.Experience.Count; i++)
+        {
+            <input name="Experience[@i]" value="@Model.Experience[i]" class="form-control" maxlength="500" />
+        }
+        <br />
+        <button type="submit" name="action" value="AddExperience" class="btn btn-secondary">Lägg till ny erfarenhet</button>
+    </div>
+    <br />
+    <div>
+        <label for="Qualifications">Kvalifikationer</label>
+        @for (int i = 0; i < Model.Qualifications.Count; i++)
+        {
+            <input name="Qualifications[@i]" value="@Model.Qualifications[i]" class="form-control" maxlength="500" />
+        }
+       <br />
+        <button type="submit" name="action" value="AddQualification" class="btn btn-secondary">Lägg till ny kvalifikation</button>
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Spara ändringar</button>
+</form>

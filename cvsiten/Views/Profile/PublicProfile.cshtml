@@ -1,0 +1,172 @@
+﻿@model ProfileViewModel
+
+<h1>Profil för @Model.FirstName @Model.LastName</h1>
+
+@if (Model.CV != null && !string.IsNullOrEmpty(Model.CV.ProfileImagePath))
+{
+    <div>
+        <img src="@Model.CV.ProfileImagePath" alt="Profilbild" style="max-widht: 200px; max-height: 200px;" />
+    </div>
+}
+else
+{
+    <p>Ingen profilbild uppladdad.</p>
+}
+
+<h2>Personlig information</h2>
+<p><strong>Adress:</strong> @Model.Address</p>
+<p><strong>Stad:</strong> @Model.City</p>
+<p><strong>Postnummer:</strong> @Model.PostalCode</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Telefonnummer:</strong> @Model.PhoneNumber</p>
+
+
+<h2>CV</h2>
+@if (Model.CV != null)
+{
+    <div>
+        <h3>@Model.CV.Description</h3>
+
+        <h4>Utbildning:</h4>
+        @if (Model.CV.Educations != null && Model.CV.Educations.Any())
+        {
+            <ul>
+                @foreach (var education in Model.CV.Educations)
+                {
+                    <li>@education.Name</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>Inga utbildningar tillagda.</p>
+        }
+
+        <h4>Erfarenhet:</h4>
+        @if (Model.CV.Experiences != null && Model.CV.Experiences.Any())
+        {
+            <ul>
+                @foreach (var experience in Model.CV.Experiences)
+                {
+                    <li>@experience.Name</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>Ingen erfarenhet tillagd.</p>
+        }
+
+        <h4>Kvalifikationer:</h4>
+        @if (Model.CV.Qualifications != null && Model.CV.Qualifications.Any())
+        {
+            <ul>
+                @foreach (var qualification in Model.CV.Qualifications)
+                {
+                    <li>@qualification.Name</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>Inga kvalifikationer tillagda.</p>
+        }
+    </div>
+}
+else
+{
+    <p>Inget CV har laddats upp.</p>
+}
+
+<h2>Projekt</h2>
+@if (Model.User.UserProjects != null && Model.User.UserProjects.Any())
+{
+    <ul>
+        @foreach (var userProject in Model.User.UserProjects)
+        {
+            <li><strong>@userProject.Project.Name</strong>: @userProject.Project.Description</li>
+        }
+    </ul>
+}
+else
+{
+    <p>Inga projekt tillgängliga.</p>
+}
+
+<h3>Skicka meddelande</h3>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="SendMessage" asp-controller="Message" method="post">
+    <input type="hidden" name="ReceiverId" value="@Model.User.Id" />
+
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <div>
+            <label for="FromAnonymousName">Ditt namn:</label>
+            <input name="FromAnonymousName" required />
+        </div>
+        <div>
+            <label for="SenderEmail">Din e-post:</label>
+            <input name="SenderEmail" required type="email" />
+        </div>
+    }
+
+    <div>
+        <label for="Content">Meddelande:</label>
+        <textarea name="Content" required placeholder="Skriv ditt meddelande här"></textarea>
+    </div>
+
+    <button type="submit">Skicka</button>
+</form>
+
+<br />
+<form method="post" asp-controller="Profile" asp-action="ExportProfileToXml" asp-route-userId="@Model.User.Id">
+    <input type="submit" class="btn btn-primary" value="Exportera profil" />
+</form>
+
+<br />
+
+<h3>Liknande profiler</h3>
+@if (!Model.SimilarProfiles.Any())
+{
+    <p>Inga liknande profiler hittades.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Namn</th>
+                <th>Email</th>
+                <th>Liknande egenskaper</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var similarProfile in Model.SimilarProfiles)
+            {
+                <tr>
+                    <td>@similarProfile.User.FirstName @similarProfile.User.LastName</td>
+                    <td>@similarProfile.User.Email</td>
+                    <td>
+                        <ul>
+                            @foreach (var attr in similarProfile.MatchedAttributes)
+                            {
+                                <p>@attr</p>
+                            }
+                        </ul>
+                    </td>
+                    <td>
+                        <a asp-controller="Profile" asp-action="PublicProfile" asp-route-id="@similarProfile.User.Id" class="btn btn-primary">Visa profil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

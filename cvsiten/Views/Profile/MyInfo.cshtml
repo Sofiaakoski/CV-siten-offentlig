@@ -1,0 +1,125 @@
+﻿@model User
+
+<h3>Mina uppgifter</h3>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success"> @TempData["SuccessMessage"] </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <p style="color:red;">@TempData["Error"]</p>
+}
+
+<form asp-action="MyInfo" asp-controller="Profile" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" /> <!-- Viktigt för att identifiera användaren -->
+
+    <div class="form-group row">
+        <h5>Redigera uppgifter</h5>
+
+        <!-- Förnamn -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="FirstName">Förnamn:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="FirstName" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.FirstName)</span>
+            </div>
+        </div>
+        <br />
+
+        <!-- Efternamn -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="LastName">Efternamn:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="LastName" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.LastName)</span>
+            </div>
+        </div>
+        <br />
+
+        <!-- Adress -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="Address">Adress:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="Address" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Address)</span>
+            </div>
+        </div>
+        <br />
+
+        <!-- Postnummer -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="PostalCode">Postnummer:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="PostalCode" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.PostalCode)</span>
+            </div>
+        </div>
+        <br />
+
+        <!-- Stad -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="City">Stad:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="City" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.City)</span>
+            </div>
+        </div>
+        <br />
+        
+        <!-- Telefonnummer -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="PhoneNumber">Telefonnummer:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.PhoneNumber)</span>
+            </div>
+        </div>
+        <br />
+
+        <!-- E-post -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="Email">E-postadress:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="Email" class="form-control" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Email)</span>
+            </div>
+        </div>
+        <br />
+
+        <!-- Privat status -->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label asp-for="StatusPrivate">Privat status:</label>
+            </div>
+            <div class="col-sm-4">
+                <input asp-for="StatusPrivate" type="checkbox" class="form-check-input" />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.StatusPrivate)</span>
+            </div>
+        </div>
+        <br />
+
+        <!-- Ändra knapp -->
+        <div class="form-group row">
+            <div class="offset-2 col-sm-4">
+                <button type="submit" class="btn btn-primary">Ändra</button>
+            </div>
+        </div>
+    </div>
+</form>

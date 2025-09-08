@@ -1,0 +1,96 @@
+﻿@model RegisterViewModel
+@{
+    ViewBag.Titel = "Registrera en ny användare";
+}
+<h1>Registrera</h1>
+<div asp-validation-summary="All" class="text-danger"></div>
+<form method="post" asp-action="Register">
+     <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Förnamn: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="FirstName" class="form-control" />
+        </div>
+    </div>
+     <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Efternamn: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="LastName" class="form-control" />
+        </div>
+    </div>
+     <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Adress: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="Address" class="form-control" />
+        </div>
+    </div>
+     <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Postkod: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="PostalCode" class="form-control" />
+        </div>
+    </div>
+     <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Stad: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="City" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Telefonnummer: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="PhoneNumber" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Email: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="Email" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Användarnamn: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="AnvandarNamn" class="form-control" />
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Lösenord: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="Losenord" class="form-control" />
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Bekräfta lösenord: </label>
+        </div>
+        <div class="col-sm-4">
+            <input asp-for="BekraftaLosenord" class="form-control" />
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="offset-2 col-sm-4">
+            <button type="submit" class="btn btn-primary">Registrera</button>
+        </div>
+    </div>
+</form>

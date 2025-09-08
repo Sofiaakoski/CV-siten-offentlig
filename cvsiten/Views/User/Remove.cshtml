@@ -1,0 +1,12 @@
+﻿@model User
+
+<h4>Är du säker på att du vill ta bort användaren från listan?</h4>
+<form asp-action="RemoveConfirmed" asp-route-id="@Model.Id" method="post">
+	<ul>
+		<li>Förnamn: @Model.FirstName</li>
+		<li>Efternamn: @Model.LastName</li>
+	</ul>
+	<input type="hidden" asp-for="Id" />
+	<button type="submit" value="Ta bort">Ta bort</button>
+</form>
+<a asp-action="Index">Återgå till listan</a>

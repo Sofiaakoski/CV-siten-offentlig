@@ -1,0 +1,52 @@
+﻿@model List<cvsiten.Models.ProjectViewModel>
+
+<h5>Mina Projekt</h5>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Projektnamn</th>
+                <th>Beskrivning</th>
+                <th>Deltagare</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var project in Model)
+            {
+                <tr>
+                    <td>@project.Name</td>
+                    <td>@project.Description</td>
+                    <td>
+                        @if (project.UserProjects != null && project.UserProjects.Any())
+                        {
+                            
+                                @foreach (var participant in project.UserProjects)
+                                {
+                                    <p>@participant</p>
+                                }
+                            
+                        }
+                        else
+                        {
+                            <span>Inga deltagare</span>
+                        }
+                    </td>
+                    <td>
+                        @if (project.Author == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+                        {
+                            <a asp-controller="Project" asp-action="Edit" asp-route-id="@project.Id" class="btn btn-primary">
+                                Redigera
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Du har inga projekt ännu.</p>
+}

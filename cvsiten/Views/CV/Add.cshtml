@@ -1,0 +1,121 @@
+﻿@model CVViewModel
+@{
+    ViewBag.Titel = "Skapa CV";
+}
+
+<h3>@ViewData["Title"]</h3>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+<form method="post" asp-controller="CV" asp-action="Add" enctype="multipart/form-data">  <!--ny:  enctype="multipart/form-data"-->
+    <div class="form-group row">
+        <h3>Skapa CV</h3>
+
+        <!--Profilbild-->
+ <div class="form-group row">
+        <div class="col-sm-2">
+            <label>Profilbild:</label>
+        </div>
+        <div class="col-sm-4">
+                <input asp-for="ProfileImage" type="file" class="form-control" accept="image/*" />
+            </div>
+        </div>
+        <br />
+
+        <!--Beskrivning-->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label>Beskrivning: </label>
+            </div>
+            <div class="col-sm-4">
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span> <!--direkvalidering i fältet-->
+            </div>
+        </div>
+        <br />
+        <!--utbildning-->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label>Utbildningar: </label>
+            </div>
+            <div class="col-sm-4">
+                <div id="educationFields">
+                    <input name="Education[0]" class="form-control" maxlength="500" />
+                </div>
+                <button type="button" id="addEducation" class="btn btn-secondary mt-2">Lägg till Utbildningar</button>
+                </div>
+        </div>
+        <br />
+        <!--Erfarenhet-->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label>Erfarenheter: </label>
+            </div>
+            <div class="col-sm-4">
+                <div id="experienceFields">
+                    <input name="Experience[0]" class="form-control" maxlength="500" />
+                </div>
+                <button type="button" id="addExperience" class="btn btn-secondary mt-2">Lägg till erfarenhet</button>
+            </div>
+        </div>
+        <!--kvalifikationer-->
+        <div class="form-group row">
+            <div class="col-sm-2">
+                <label>Kvalifikationer: </label>
+            </div>
+            <div class="col-sm-4">
+               <div id="qualificationFields">
+                    <input name="Qualifications[0]" class="form-control" maxlength="500" />
+               </div>
+                    <button type="button" id="addQualification" class="btn btn-secondary mt-2">Lägg till kvalifikation</button>
+            </div>
+        </div>
+        <br />
+
+        <div class="form-group row">
+            <div class="offset-2 col-sm-4">
+                <button type="submit" class="btn btn-primary">Skapa</button>
+             </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("addEducation").addEventListener("click", function () { //lägger till en eventhandler som sker när man klickar på knappen addEducation
+            var educationFields = document.getElementById("educationFields"); //hämtar conatinerns där alla utbidlningsfält finns, dynamisk kod som räknar hur många fält som finns av educations, gör att varje fält får ett unikt namn, ex education[1]
+            var index = educationFields.children.length; //räknar hur många fält som redan finns i containern, för att kunna ge unikt namn
+            var div = document.createElement("div"); //skapar ett nytt fält för att hålla det nya fältet (nya utbildnngar)
+            div.innerHTML = `<input name="Education[${index}]" class="form-control mt-2" />`; //Skapar ett nytt <input>-fält och sätter dess namn till Education[index]
+            educationFields.appendChild(div);
+        });
+
+        document.getElementById("addExperience").addEventListener("click", function () {
+            var experienceFields = document.getElementById("experienceFields");
+            var index = experienceFields.children.length;
+            var div = document.createElement("div");
+            div.innerHTML = `<input name="Experience[${index}]" class="form-control mt-2" />`;
+            experienceFields.appendChild(div);
+        });
+
+        document.getElementById("addQualification").addEventListener("click", function () {
+            var qualificationFields = document.getElementById("qualificationFields");
+            var index = qualificationFields.children.length;
+            var div = document.createElement("div");
+            div.innerHTML = `<input name="Qualifications[${index}]" class="form-control mt-2" />`;
+            qualificationFields.appendChild(div);
+        });
+    </script>
+
+</form>
+
+<script src="/~js/site.js"></script>
+
+
+
+
+           

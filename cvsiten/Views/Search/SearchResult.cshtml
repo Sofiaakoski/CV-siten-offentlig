@@ -1,0 +1,33 @@
+﻿@model IEnumerable<cvsiten.Models.ProfileViewModel>
+
+<h2>Sökresultat</h2>
+
+@* @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="="alert alert-warning>
+        @ViewBag.ErrorMessage
+    </div>
+} *@
+@if (!Model.Any())
+{
+    <p>Inga resultat hittades för din sökning.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var profile in Model)
+        {
+            <li class="list-group-item">
+                <h5>@profile.FirstName @profile.LastName</h5>
+                <p><strong>Email:</strong> @profile.Email</p>
+                <p><strong>Utbildning:</strong> @string.Join(", ", profile.CV?.Educations.Select(e => e.Name) ?? new List<string>())</p>
+                <p><strong>Erfarenhet:</strong> @string.Join(", ", profile.CV?.Experiences.Select(e => e.Name) ?? new List<string>())</p>
+                <p><strong>Kvalifikationer:</strong> @string.Join(", ", profile.CV?.Qualifications.Select(q => q.Name) ?? new List<string>())</p>
+
+                <form method="get" asp-controller="Profile" asp-action="PublicProfile" asp-route-id="@profile.User.Id">
+                    <button type="submit" class="btn btn-primary">Visa profil</button>
+                </form>
+            </li>
+        }
+    </ul>
+}

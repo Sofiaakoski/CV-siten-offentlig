@@ -1,0 +1,35 @@
+﻿@model IEnumerable<cvsiten.Models.User>
+
+<h2>Sökresultat</h2>
+@if (Model.Any())
+{
+    <ul>
+        @foreach (var user in Model)
+        {
+            <li>@user.UserName - @user.FirstName @user.LastName</li>
+        }
+    </ul>
+}
+else
+{
+    <p>Inga användare matchade din sökning.</p>
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

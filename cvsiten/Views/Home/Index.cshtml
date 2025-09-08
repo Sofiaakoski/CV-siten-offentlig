@@ -1,0 +1,119 @@
+﻿@model cvsiten.Models.HomePageViewModel
+@{
+    ViewData["Title"] = "Startsida";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<h1>Välkommen till vår CV-plattform!</h1>
+
+<br />
+
+<h3>Senast uppladdade CV:n</h3>
+
+@if (Model.CVs != null && Model.CVs.Any())
+{
+    <div class="table-container">
+        <table class="unified-table">
+            <thead>
+                <tr>
+                    <th>Användare</th>
+                    <th>Beskrivning</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cv in Model.CVs)
+                {
+                    <tr>
+                        <td>@cv.User.FirstName @cv.User.LastName</td>
+                        <td>@cv.Description</td>
+                        <td>
+                            <form method="get" asp-controller="Profile" asp-action="PublicProfile">
+                                <input type="hidden" name="id" value="@cv.UserId" />
+                                <button type="submit" class="btn btn-primary">Visa profil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p>Inga CV:n har laddats upp ännu.</p>
+}
+<br />
+
+<h3>Senast tillagda projekt</h3>
+
+@if (Model.Projects != null && Model.Projects.Any())
+{
+    <div class="table-container">
+        <table class="unified-table">
+            <thead>
+                <tr>
+                    <th>Namn</th>
+                    <th>Beskrivning</th>
+                    <th>Skapat av</th>
+                    <th>Deltagare</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var project in Model.Projects)
+                {
+                    <tr>
+                        <td>@project.Name</td>
+                        <td>@project.Description</td>
+                        <td>@project.User?.FirstName @project.User?.LastName</td>
+                        <td>
+                            @if (project.UserProjects != null && project.UserProjects.Any())
+                            {
+                                <ul>
+                                    @foreach (var userProject in project.UserProjects)
+                                    {
+                                        <p>@userProject.User?.FirstName @userProject.User?.LastName</p>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <span>Inga deltagare</span>
+                            }
+                        </td>
+                        <td>
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <form method="post" asp-controller="Project" asp-action="JoinProject">
+                                    <input type="hidden" name="SelectedProjectId" value="@project.Id" />
+                                    <button type="submit" class="btn btn-primary">Delta</button>
+                                </form>
+                            }
+                           
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p>Inga projekt har tillagts ännu.</p>
+}
+
+
+
+

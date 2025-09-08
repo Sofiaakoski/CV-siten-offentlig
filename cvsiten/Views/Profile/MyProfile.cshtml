@@ -1,0 +1,141 @@
+﻿@model ProfileViewModel
+
+<h3>Min Profil</h3>
+
+@if (Model.CV != null && !string.IsNullOrEmpty(Model.CV.ProfileImagePath))
+{
+    <div>
+        <img src="@Model.CV.ProfileImagePath" alt="Profilbild" style="max-widht: 200px; max-height: 200px;" />
+    </div>
+}
+else
+{
+    <p>Ingen profilbild uppladdad.</p>
+}
+
+<h5>Mina uppgifter</h5>
+
+<p><strong>Förnamn:</strong> @Model.User.FirstName</p>
+<p><strong>Efternamn:</strong> @Model.User.LastName</p>
+<p><strong>Email:</strong> @Model.User.Email</p>
+<p><strong>Adress:</strong> @Model.User.Address</p>
+<p><strong>Postnummer:</strong> @Model.User.PostalCode</p>
+<p><strong>Stad:</strong> @Model.User.City</p>
+<p><strong>Telefonnummer:</strong> @Model.User.PhoneNumber</p>
+<p><strong>Antal visningar:</strong> @Model.User.ProfileViews</p>
+
+@if (Model.CV != null)
+{
+    <div class="button-container">
+        <a asp-controller="CV" asp-action="Edit" asp-route-id="@Model.CV.Id" class="btn btn-primary">Redigera CV</a>
+    </div>
+
+    <h5>Mitt CV</h5>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Beskrivning</th>
+                <th>Utbildning</th>
+                <th>Erfarenhet</th>
+                <th>Kvalifikationer</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.CV.Description</td>
+                <td>
+                    @if (Model.CV.Educations != null && Model.CV.Educations.Any())
+                    {
+                        <ul>
+                            @foreach (var education in Model.CV.Educations)
+                            {
+                                <p>@education.Name</p>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>Ingen utbildning tillagd</span>
+                    }
+                </td>
+                <td>
+                    @if (Model.CV.Experiences != null && Model.CV.Experiences.Any())
+                    {
+                        <ul>
+                            @foreach (var experience in Model.CV.Experiences)
+                            {
+                                <p>@experience.Name</p>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>Ingen erfarenhet tillagd</span>
+                    }
+                </td>
+                <td>
+                    @if (Model.CV.Qualifications != null && Model.CV.Qualifications.Any())
+                    {
+                        <ul>
+                            @foreach (var qualification in Model.CV.Qualifications)
+                            {
+                                <p>@qualification.Name</p>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>Inga kvalifikationer tillagda</span>
+                    }
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Du har inte skapat något CV än.</p>
+}
+
+<div class="button-container">
+    <a asp-controller="Profile" asp-action="MyProjects" class="btn btn-primary">Mina projekt</a>
+</div>
+
+<br />
+
+@if (!Model.User.IsActive)
+{
+    <p><strong>Ditt konto är inte aktivt</strong></p>
+}
+
+<div class="button-container">
+    @if (Model.User.IsActive)
+    {
+        <form asp-action="DeactivateAccount" asp-controller="Profile" method="post">
+            <button type="submit" class="btn btn-danger">Avaktivera konto</button>
+        </form>
+    }
+    else
+    {
+        <form asp-action="ActivateAccount" asp-controller="Profile" method="post">
+            <button type="submit" class="btn btn-primary">Aktivera konto</button>
+        </form>
+    }
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+

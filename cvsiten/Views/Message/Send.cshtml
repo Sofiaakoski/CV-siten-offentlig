@@ -1,0 +1,37 @@
+﻿@model cvsiten.Models.MessageViewModel
+
+<h3>Skicka meddelande</h3>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+     <div class="alert alert-danger">@TempData["Error"]</div>
+} 
+
+
+<form asp-action="Send" asp-controller="Message" method="post">
+    
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <div>
+            <label for="SenderName">Namn</label>
+            <input asp-for="SenderName" required />
+        </div>
+        <div>
+            <label for="SenderEmail">E-post</label>
+            <input asp-for="SenderEmail" required type="email" />
+        </div>
+    }
+    <div>
+        <label for="Receiver">Mottagare</label>
+        <input asp-for="ReceiverName" required />
+    </div>
+    <div>
+        <label for="Message">Meddelande</label>
+        <textarea asp-for="Message" required></textarea>
+    </div>
+    <button type="submit">Skicka</button>
+</form>

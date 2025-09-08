@@ -1,0 +1,15 @@
+﻿@model cvsiten.Models.MessageViewModel
+
+<h2>Bekräfta borttagning</h2>
+
+<p>Vill du radera detta meddelande?</p>
+<p><strong>Avsändare:</strong> @(Model.SenderName ?? "Okänd avsändare")</p>
+<p><strong>Meddelande:</strong> @Model.Message.Content</p>
+<p><strong>Datum:</strong> @Model.Message.SendDate.ToString("yyyy-MM-dd HH:mm:ss")</p>
+
+<form asp-action="DeleteMessage" asp-controller="Message" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="messageId" value="@Model.Message.Id" />
+    <button type="submit" class="btn btn-danger">Ja</button>
+    <a asp-action="Inbox" class="btn btn-secondary">Nej</a>
+</form>

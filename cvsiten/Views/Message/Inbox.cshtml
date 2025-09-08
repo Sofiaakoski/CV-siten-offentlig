@@ -1,0 +1,53 @@
+﻿@model IEnumerable<cvsiten.Models.MessageViewModel>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<h2>Inkorg</h2>
+
+<link rel="stylesheet" href="@Url.Content("~/css/messages.css")" />
+
+<table>
+    <thead>
+        <tr>
+            <th class="sender-column">Avsändare</th>
+            <th class="message-column">Meddelande</th>
+            <th class="date-column">Datum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var message in Model)
+        {
+            <tr class="@(message.Message.IsRead ? "" : "unread-message")">
+                <td>@(message.SenderName ?? "Okänd avsändare")</td>
+                <td>@message.Message.Content</td>
+                <td>@message.SendDate.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td>
+                    @if (!message.Message.IsRead)
+                    {
+                        <form asp-action="MarkAsRead" asp-controller="Message" method="post">
+                            <input type="hidden" name="messageId" value="@message.Message.Id" />
+                            <button type="submit" class="btn btn-primary">Markera som läst</button>
+                        </form>
+                    }
+                    <form asp-action="ConfirmDelete" asp-controller="Message" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="messageId" value="@message.Message.Id" />
+                        <button type="submit" class="btn btn-danger">Radera</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
